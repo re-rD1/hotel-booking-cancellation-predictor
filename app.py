@@ -65,10 +65,8 @@ def load_model():
 
 
 model_data = load_model()
-
-model = model_data["model"]
-
-threshold = model_data["threshold"]
+model = model_data
+threshold = float(model.threshold)
 
 # ======================================================
 # CUSTOM STYLE
