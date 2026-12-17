@@ -500,9 +500,15 @@ with row2_left, st.container(border=True, key="booking_card"):
             ]
         )
 
+    if hotel == "City Hotel":
+        agent_options = [0, 9, 1]
+    else:
+        agent_options = [0, 240]
+
     booked_agent = st.selectbox(
         "Booking Agent",
-        options=[0, 240, 9, 1]
+        options=agent_options,
+        format_func=lambda x: "No Agent / Other Agents" if x == 0 else str(x)
     )
 
 
@@ -547,7 +553,7 @@ with row2_right, st.container(border=True, key="history_card"):
         req_park_spaces = st.number_input(
             "Required Parking Spaces",
             min_value=0,
-            max_value=2,
+            max_value=min(2, adults),
             value=0,
             step=1
         )
@@ -642,10 +648,17 @@ if predict_button:
 
     probability = cancellation_probability * 100
 
+    if probability < 0.1:
+        probability_display = "&lt;0.1%"
+    elif probability > 99.9:
+        probability_display = "&gt;99.9%"
+    else:
+        probability_display = f"{probability:.1f}%"
+
+
     if probability < threshold * 100:
         risk_level = "Low Cancellation Risk"
         recommendation = "Proceed with standard reservation procedures."
-
     else:
         risk_level = "High Cancellation Risk"
         recommendation = "Contact the guest to reconfirm their reservation."
@@ -665,7 +678,7 @@ if predict_button:
                     </div>
 
                     <div class="probability-value">
-                        {probability:.1f}%
+                        {probability_display}
                     </div>
                 </div>
             """)
